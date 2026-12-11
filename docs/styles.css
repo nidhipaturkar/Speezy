@@ -78,6 +78,7 @@ b { font-weight: 500; color: var(--ink); }
 #bar { position: absolute; top: 0; left: 0; right: 0; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; border-bottom: 1px solid var(--rule); background: linear-gradient(var(--bg) 0%, rgba(10,12,15,0.78) 100%); }
 .brand { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .wordmark { font-family: var(--serif); font-size: 21px; letter-spacing: 0; color: var(--ink); }
+.brand .mark { height: 15px; width: auto; align-self: center; margin-right: 8px; }
 .meta { color: var(--ink-3); font-size: 9.5px; }
 .pair-live { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .pair-live .k { color: var(--ink-3); font-size: 9.5px; }

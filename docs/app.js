@@ -112,7 +112,8 @@
   ];
   const MAJORS = new Set(['USD', 'EUR', 'JPY', 'GBP', 'CHF', 'CAD', 'AUD', 'SGD', 'HKD', 'CNY', 'NZD', 'SEK', 'NOK', 'DKK']);
   const EMERGING = new Set(['INR', 'BRL', 'MXN', 'ZAR', 'KRW', 'TWD', 'THB', 'MYR', 'IDR', 'PHP', 'PLN', 'CZK', 'HUF', 'TRY', 'AED', 'SAR', 'ILS', 'CLP', 'COP', 'PEN', 'VND', 'QAR', 'KWD', 'BHD', 'OMR', 'EGP', 'KES', 'NGN', 'PKR', 'BDT', 'RON', 'ISK']);
-  const TICKER = ['USD', 'EUR', 'JPY', 'GBP', 'INR', 'SGD', 'BRL', 'CNY', 'AUD', 'CAD', 'CHF', 'AED', 'MXN', 'ZAR', 'KRW', 'HKD'];
+  // Only the currencies where FX trading concentrates (BIS Triennial Survey, April 2025), plus INR for our corridor.
+  const TICKER = ['USD', 'EUR', 'JPY', 'GBP', 'CNY', 'CHF', 'AUD', 'CAD', 'INR'];
 
   /* ------------------------------------------------------------------ state */
   const state = {

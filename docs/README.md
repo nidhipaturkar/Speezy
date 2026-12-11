@@ -39,7 +39,7 @@ styles.css            Visual system (terminal-grade, quiet, no neon)
 app.js                Map, interaction, scroll state machine, FX, route model
 data/countries.js     237 countries keyed by ISO-3166 numeric:
                       name, iso2, iso3, currency, symbol, region, capital, lat/lon
-data/world-50m.js     world-atlas@2 countries-50m TopoJSON (Natural Earth, public domain)
+data/world.js         Natural Earth 10m countries, India point of view (official boundary), simplified TopoJSON
 lib/d3.min.js         D3 v7
 lib/topojson-client.min.js
 ```
