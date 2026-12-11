@@ -8,6 +8,8 @@
   const COUNTRIES = window.SPEEZY_COUNTRIES;
   const TOPO = window.WORLD_TOPO;
   const STAGES = 8; // explore · labels · connect · pair · surfaces · discovery · construction · payment
+  // Live sandbox checkout (private speezy-platform). Change if the checkout moves to pay.speezyglobal.in.
+  const CHECKOUT_URL = 'https://speezy-checkout.pages.dev/';
   const FX_REFRESH_MS = 45000;
   const FX_TIMEOUT_MS = 8000;
   const FX_CACHE_KEY = 'speezy.fx.lastGood.v1';
@@ -773,6 +775,7 @@
       html += `<button class="pay clickable" data-pay ${s2 ? 'disabled' : ''}>${done ? 'PAID ✓' : s2 ? 'ROUTING…' : 'PAY WITH SPEEZY'}</button>`;
       html += `<div class="step ${s1 ? 'on' : ''}"><div class="flowline">SPEEZY → YOUR <b>${fam.name}</b> · FAMILIAR METHOD</div><div class="buyer"><span>YOU PAY</span><span>${fmtMoney(buyer, a)}</span></div></div>`;
       html += `<div class="step ${s2 ? 'on' : ''}"><div class="state ${done ? 'done' : ''}">${done ? `✓ MERCHANT PAID ${fmtMoney(price, b)} · ${fmtEta(w.eta)}` : `${fam.name} → SPEEZY → ${a.currency === b.currency ? 'NO FX' : a.currency + '/' + b.currency} → ${R.dstFast.name}`}</div></div>`;
+      if (done) html += `<a class="try clickable" href="${CHECKOUT_URL}?from=map" target="_blank" rel="noopener">TRY A REAL SANDBOX PAYMENT · INDIA → US ↗</a>`;
     }
     setHTML(el.checkout, html);
     // anchor beside the buyer's country tag

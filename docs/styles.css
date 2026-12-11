@@ -161,6 +161,8 @@ b { font-weight: 500; color: var(--ink); }
 #checkout .buyer span:first-child { color: var(--ink-3); font-size: 9px; }
 #checkout .state { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); font-size: 9.5px; color: var(--ink-2); }
 #checkout .state.done { color: var(--ok); }
+#checkout .try { display: block; margin-top: 10px; padding: 8px 0; text-align: center; border: 1px solid var(--dst); color: var(--dst); font-size: 9.5px; letter-spacing: 0.12em; text-decoration: none; }
+#checkout .try:hover { background: rgba(227, 178, 107, 0.12); }
 
 #prompt { position: absolute; left: 50%; bottom: calc(var(--tick-h) + 22px); transform: translateX(-50%); text-align: center; white-space: nowrap; color: var(--ink-2); font-size: 10.5px; letter-spacing: 0.16em; }
 #prompt .sub { display: block; margin-top: 6px; color: var(--ink-3); font-size: 8.5px; letter-spacing: 0.12em; }
