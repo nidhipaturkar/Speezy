@@ -9,7 +9,10 @@
   const TOPO = window.WORLD_TOPO;
   const STAGES = 8; // explore · labels · connect · pair · surfaces · discovery · construction · payment
   // Live sandbox checkout (private speezy-platform). Change if the checkout moves to pay.speezyglobal.in.
-  const CHECKOUT_URL = 'https://speezy-checkout.pages.dev/';
+  const CHECKOUT_URL = window.SPEEZY_CHECKOUT_URL || 'https://speezy-checkout.pages.dev/';
+  const PAY_OPEN = { 'IN>US': 'IN-US', 'US>IN': 'US-IN' }; // corridors open for (sandbox) payments
+  // The sandbox checkout's sample merchants, so this step shows exactly what the payment step will.
+  const SAMPLE = { 'IN-US': { name: 'ACME CLOUD · SAN FRANCISCO', price: 20 }, 'US-IN': { name: 'CHAI & CODE STUDIO · BENGALURU', price: 4999 } };
   const FX_REFRESH_MS = 45000;
   const FX_TIMEOUT_MS = 8000;
   const FX_CACHE_KEY = 'speezy.fx.lastGood.v1';
@@ -595,9 +598,6 @@
             nodes.push({ x: m[0], y: m[1], cls: 'node speezy' });
             labels.push({ x: m[0], y: m[1] - 12, s: 'SPEEZY', c: 'win' });
             flowParticles(g, 1, now, 8, 55);
-            // the payment itself: one bright packet travelling buyer → merchant
-            const pay = clamp((t - 0.45) / 0.35, 0, 1);
-            if (pay > 0 && pay < 1) for (let q = 0; q < 6; q++) { const pt = g.at(Math.max(0, ease(pay) - q * 0.012)); parts.push({ x: pt[0], y: pt[1], r: 3.2 - q * 0.45, o: 1 - q * 0.15 }); }
           } else if (r.blocked) {
             p.attr('d', dOf(g.pts)).style('opacity', 0.6);
           }
@@ -729,7 +729,7 @@
     const surf = surfacesFor(d).map((s) => `<div class="r"><span>${s.name}</span><i>${s.kind}</i></div>`).join('');
     let recv = '';
     const price = role === 'dst' && pair && st === 7 && state.winner ? merchantPrice(d) : null;
-    if (price != null && rate(state.src.d.currency, d.currency) != null) recv = `✓ RECEIVED ${fmtMoney(price, d)}`;
+    void price; // nothing is received until a real (sandbox) payment happens, in the checkout
     setHTML(node, `<div class="role">${roleTxt}</div><div class="nm">${d.name}</div><div class="cur"><b>${d.currency}</b> ${d.symbol}</div><div class="surf"><div class="h">SUPPORTED PAYMENT SURFACES</div>${surf}</div><div class="recv">${recv}</div>`);
     setOn(node, true);
     setOn(node, pair && st === 4, 'show-surf');
@@ -763,20 +763,28 @@
     const R = state.routes, w = state.winner;
     const price = merchantPrice(b);
     const fam = R.familiar;
-    let html = `<div class="lbl"><span>FOREIGN CHECKOUT</span><span>SIMULATED</span></div>`;
-    html += `<div class="merchant">MERCHANT · ${(b.capital || b.name).toUpperCase()}, ${b.iso2}</div>`;
-    html += `<div class="price">${price == null ? b.currency + ' —' : fmtMoney(price, b)}</div>`;
+    const corr = PAY_OPEN[a.iso2 + '>' + b.iso2];
+    let html = `<div class="lbl"><span>CHECKOUT</span><span>${corr ? 'SANDBOX' : 'PREVIEW'}</span></div>`;
+    const sample = corr && SAMPLE[corr];
+    html += `<div class="merchant">${sample ? sample.name : `MERCHANT · ${(b.capital || b.name).toUpperCase()}, ${b.iso2}`}</div>`;
+    html += `<div class="price">${sample ? fmtMoney(sample.price, b) : price == null ? b.currency + ' —' : fmtMoney(price, b)}</div>`;
     if (!w) {
       html += `<button class="pay clickable" disabled>ROUTE UNAVAILABLE</button><div class="state">NO VIABLE PATH · RESTRICTED CORRIDOR</div>`;
     } else if (price == null || r == null) {
       html += `<button class="pay clickable" disabled>QUOTE PAUSED</button><div class="state">NO LIVE RATE · SPEEZY WILL NOT QUOTE AN INVENTED PRICE</div>`;
     } else {
-      const s1 = t > 0.2, s2 = t > 0.45, done = t > 0.8;
-      const buyer = (price / r) * (1 + w.fee / 100);
-      html += `<button class="pay clickable" data-pay ${s2 ? 'disabled' : ''}>${done ? 'PAID ✓' : s2 ? 'ROUTING…' : 'PAY WITH SPEEZY'}</button>`;
-      html += `<div class="step ${s1 ? 'on' : ''}"><div class="flowline">SPEEZY → YOUR <b>${fam.name}</b> · FAMILIAR METHOD</div><div class="buyer"><span>YOU PAY</span><span>${fmtMoney(buyer, a)}</span></div></div>`;
-      html += `<div class="step ${s2 ? 'on' : ''}"><div class="state ${done ? 'done' : ''}">${done ? `✓ MERCHANT PAID ${fmtMoney(price, b)} · ${fmtEta(w.eta)}` : `${fam.name} → SPEEZY → ${a.currency === b.currency ? 'NO FX' : a.currency + '/' + b.currency} → ${R.dstFast.name}`}</div></div>`;
-      if (done) html += `<a class="try clickable" href="${CHECKOUT_URL}?from=map" target="_blank" rel="noopener">TRY A REAL SANDBOX PAYMENT · INDIA → US ↗</a>`;
+      // Nothing is "paid" here. The payment happens only when the person chooses to, in the sandbox checkout,
+      // which opens straight on its payment step for this pair.
+      if (corr) {
+        html += `<div class="step on"><div class="flowline">SPEEZY → YOUR <b>${fam.name}</b> · FAMILIAR METHOD</div><div class="buyer"><span>YOU PAY</span><span>EXACT PRICE NEXT</span></div></div>`;
+        html += `<a class="pay clickable payopt" href="${CHECKOUT_URL}#pay=${corr}">PAY · SANDBOX</a>`;
+        html += `<div class="state">OPENS THE PAYMENT · NO REAL MONEY MOVES</div>`;
+      } else {
+        const buyer = (price / r) * (1 + w.fee / 100);
+        html += `<div class="step on"><div class="flowline">SPEEZY → YOUR <b>${fam.name}</b> · FAMILIAR METHOD</div><div class="buyer"><span>YOU WOULD PAY ABOUT</span><span>${fmtMoney(buyer, a)}</span></div></div>`;
+        html += `<button class="pay clickable" disabled>PAYMENTS OPEN FOR INDIA ⇄ US</button>`;
+        html += `<button class="alt clickable" data-switch>SWITCH TO INDIA → UNITED STATES</button>`;
+      }
     }
     setHTML(el.checkout, html);
     // anchor beside the buyer's country tag
@@ -790,7 +798,7 @@
       }
     } else { el.checkout.style.left = ''; el.checkout.style.top = ''; }
   }
-  el.checkout.addEventListener('click', (ev) => { if (ev.target.closest('[data-pay]') && !ev.target.disabled) jumpTo(7, 0.86, true); });
+  el.checkout.addEventListener('click', (ev) => { if (ev.target.closest('[data-switch]')) setPair(byIso2.IN, byIso2.US, true); });
 
   /* ------------------------------------------------------------------ camera: the same map re-frames itself per interaction */
   function camera() {
