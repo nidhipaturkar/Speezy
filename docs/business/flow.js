@@ -29,11 +29,11 @@
         return `<li><span>${v}<small class="${ask ? 'warn' : ''}">${ask ? 'Above ₹15,000, needs approval' : d + ', allowed'}</small></span><span>${ask ? `<button class="btn mini" data-do="allow" aria-label="Approve Northbeam AI">Approve</button>` : a}</span></li>`;
       }).join('')}</ul>
       ${s.ok ? '<button class="btn" data-do="go2">Next: paperwork</button>' : '<p class="plain">Card renewals above ₹15,000 need a fresh approval.</p>'}`],
-    gst: () => ['Each payment drafts its own GST entry.', `<div class="line"><span>December, for your CA</span><span class="k">Sample data</span></div>
+    gst: () => ['That’s the demo. Now tell us about yours.', `<div class="line"><span>December, for your CA</span><span class="k">Sample data</span></div>
       <div><div class="big">₹6,669.43</div><div class="k">GST to claim, if you’re eligible</div></div>
       <ul class="list">${GST.map(([v, b, g]) => `<li><span>${v}<small>${b}</small></span><span>${g}</span></li>`).join('')}</ul>
       <p class="plain">Drafts for your CA to check. Not tax advice.</p>
-      <button class="btn" data-do="tell">Has this happened to you?</button>`],
+      <button class="btn" data-do="tell">Tell us what goes wrong for you</button>`],
   };
 
   function draw(focus) {
