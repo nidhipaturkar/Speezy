@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // The Apps Script web app address (ends in /exec). While this is empty, the form offers email instead.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLsBmIM9k_deCYiCPROfewVxuX8Ut5JA6K1ETaTrLLb5pdTtbjc7xEcYi8YBrC2-xVnQ/exec';
   const EMAIL = 'nidhi.speezyglobal@gmail.com';
 
   const form = document.getElementById('form');
