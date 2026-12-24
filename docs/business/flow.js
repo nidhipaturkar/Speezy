@@ -13,15 +13,15 @@
   const VIEWS = {
     bill: () => ['Your turn: pay the bill the card couldn’t.', `${head('Sandbox')}
       <div><div class="big">$240.00</div><div class="warn">Company card declined</div></div>
-      <ul class="list"><li><span>You pay, in rupees</span><span>₹22,645.90</span></li><li><span class="k">Includes all charges and GST</span><span class="k">₹469.90</span></li></ul>
-      <button class="btn" data-do="upi">Pay in rupees</button>`],
-    upi: () => ['Approve it, as you would at home.', `${head('Sandbox')}
-      <div><div class="k">Approve in your bank app</div><div class="big">₹22,645.90</div></div>
+      <ul class="list"><li><span>You pay, by UPI</span><span>₹22,645.90</span></li><li><span class="k">Includes all charges and GST</span><span class="k">₹469.90</span></li></ul>
+      <button class="btn" data-do="upi">Pay with UPI</button>`],
+    upi: () => ['Approve it, as you would in your UPI app.', `${head('Sandbox')}
+      <div><div class="k">Approve in your UPI app</div><div class="big">₹22,645.90</div></div>
       <p class="lead" style="font-size:14px">If the payment doesn’t go through, you aren’t charged.</p>
       <div class="two"><button class="btn" data-do="approve">Approve</button><button class="btn ghost" data-do="bill">Decline</button></div>`],
     paid: () => ['It went through. Now look at what renews next.', `${head('Sandbox')}
       <div><div class="good">Sandbox payment complete</div><div class="big">$240.00</div><div class="k">No real money moved</div></div>
-      <ul class="list"><li><span>You paid</span><span>₹22,645.90</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
+      <ul class="list"><li><span>You paid, by UPI</span><span>₹22,645.90</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
       <button class="btn" data-do="go1">Next: renewals</button>`],
     renew: () => [s.ok ? 'Nothing is waiting on you. One thing left.' : 'Your turn: one renewal needs you.', `<div class="line"><span>Renewing in January</span><span class="k">Sample data</span></div>
       <ul class="list">${ROWS.map(([v, d, a]) => {
