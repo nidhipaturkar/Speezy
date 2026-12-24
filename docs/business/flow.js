@@ -4,33 +4,37 @@
   const $ = (s) => document.querySelector(s);
   const root = document.body, box = $('#box'), turn = $('#turn'), plane = $('.plane');
   const steps = [...document.querySelectorAll('.steps button')];
-  const s = { step: 0, pay: 'bill', ok: false, done: [false, false, false] };
+  const s = { step: 0, pay: 'bill', at: 0, ok: false, done: [false, false, false] };
 
-  const ROWS = [['Acme Cloud', '2 Jan', '₹1,848.00'], ['Northbeam AI', '5 Jan', '₹22,176.00'], ['Pixelkit', '12 Jan', '₹4,158.00'], ['Draftwell', '19 Jan', '₹8,870.40']];
-  const GST = [['Northbeam AI', '₹22,176.00', '₹3,991.68'], ['Draftwell', '₹8,870.40', '₹1,596.67'], ['Pixelkit', '₹4,158.00', '₹748.44'], ['Acme Cloud', '₹1,848.00', '₹332.64']];
+  // Sample bills, at a sample rate of ₹92.90. GST is 18% of the bill in rupees, before Speezy's charges.
+  const ROWS = [['Acme Cloud', '2 Jan', '$20.00'], ['Northbeam AI', '5 Jan', '$240.00'], ['Pixelkit', '12 Jan', '$45.00'], ['Draftwell', '19 Jan', '$96.00']];
+  const GST = [['Northbeam AI', '₹22,296.00', '₹4,013.28'], ['Draftwell', '₹8,918.40', '₹1,605.31'], ['Pixelkit', '₹4,180.50', '₹752.49'], ['Acme Cloud', '₹1,858.00', '₹334.44']];
   const head = (r) => `<div class="line"><span class="us">Northbeam AI, United States</span><span class="k">${r}</span></div>`;
 
   const VIEWS = {
     bill: () => ['Your turn: pay the bill the card couldn’t.', `${head('Sandbox')}
       <div><div class="big">$240.00</div><div class="warn">Company card declined</div></div>
-      <ul class="list"><li><span>You pay, by UPI</span><span>₹22,645.90</span></li><li><span class="k">Includes all charges and GST</span><span class="k">₹469.90</span></li></ul>
+      <ul class="list"><li><span>You pay, by UPI</span><span>₹22,768.20</span></li><li><span class="k">$240.00 at ₹92.90</span><span class="k">₹22,296.00</span></li><li><span class="k">Our charges, with GST on them</span><span class="k">₹472.20</span></li></ul>
       <button class="btn" data-do="upi">Pay with UPI</button>`],
     upi: () => ['Approve it, as you would in your UPI app.', `${head('Sandbox')}
-      <div><div class="k">Approve in your UPI app</div><div class="big">₹22,645.90</div></div>
+      <div><div class="k">Approve in your UPI app</div><div class="big">₹22,768.20</div></div>
       <p class="lead" style="font-size:14px">If the payment doesn’t go through, you aren’t charged.</p>
       <div class="two"><button class="btn" data-do="approve">Approve</button><button class="btn ghost" data-do="bill">Decline</button></div>`],
+    run: () => ['Watch it go through.', `${head('Sandbox')}
+      <div><div class="k">Paying</div><div class="big">$240.00</div></div>
+      <ul class="list">${['UPI payment approved', 'Paying Northbeam AI', '$240.00 received'].map((t, i) => `<li class="${i > s.at ? 'wait' : ''}"><span>${t}</span><span class="good">${i < s.at || s.at === 2 ? '✓' : i === s.at ? '…' : ''}</span></li>`).join('')}</ul>`],
     paid: () => ['It went through. Now look at what renews next.', `${head('Sandbox')}
       <div><div class="good">Sandbox payment complete</div><div class="big">$240.00</div><div class="k">No real money moved</div></div>
-      <ul class="list"><li><span>You paid, by UPI</span><span>₹22,645.90</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
+      <ul class="list"><li><span>You paid, by UPI</span><span>₹22,768.20</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
       <button class="btn" data-do="go1">Next: renewals</button>`],
     renew: () => [s.ok ? 'Nothing is waiting on you. One thing left.' : 'Your turn: one renewal needs you.', `<div class="line"><span>Renewing in January</span><span class="k">Sample data</span></div>
       <ul class="list">${ROWS.map(([v, d, a]) => {
         const ask = v === 'Northbeam AI' && !s.ok;
-        return `<li><span>${v}<small class="${ask ? 'warn' : ''}">${ask ? 'Above ₹15,000, needs approval' : d + ', allowed'}</small></span><span>${ask ? `<button class="btn mini" data-do="allow" aria-label="Approve Northbeam AI">Approve</button>` : a}</span></li>`;
+        return `<li><span>${v}<small class="${ask ? 'warn' : ''}">${ask ? 'About ₹22,300, above the limit' : d + ', allowed'}</small></span><span>${ask ? `<button class="btn mini" data-do="allow" aria-label="Approve Northbeam AI">Approve</button>` : a}</span></li>`;
       }).join('')}</ul>
       ${s.ok ? '<button class="btn" data-do="go2">Next: paperwork</button>' : '<p class="plain">Card renewals above ₹15,000 need a fresh approval.</p>'}`],
     gst: () => ['That’s the demo. Now tell us about yours.', `<div class="line"><span>December, for your CA</span><span class="k">Sample data</span></div>
-      <div><div class="big">₹6,669.43</div><div class="k">GST to claim, if you’re eligible</div></div>
+      <div><div class="big">₹6,705.52</div><div class="k">18% GST you pay on foreign software, then claim back if you’re eligible</div></div>
       <ul class="list">${GST.map(([v, b, g]) => `<li><span>${v}<small>${b}</small></span><span>${g}</span></li>`).join('')}</ul>
       <p class="plain">Drafts for your CA to check. Not tax advice.</p>
       <button class="btn" data-do="tell">Tell us what goes wrong for you</button>`],
@@ -49,13 +53,27 @@
     camera();
     if (focus) { const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
   }
+  let timer;
+  function run() {
+    clearTimeout(timer);
+    s.pay = 'run'; s.at = 0;
+    const next = () => {
+      if (s.at === 2) { s.pay = 'paid'; if (s.step === 0) draw(true); return; }
+      s.at++;
+      if (s.at === 1) s.done[0] = true; // the route on the map completes while the vendor is being paid
+      if (s.step === 0) draw(false);
+      timer = setTimeout(next, s.at === 2 ? 1100 : 1700);
+    };
+    draw(false);
+    timer = setTimeout(next, 900);
+  }
   const go = (i) => { s.step = i; if (i === 2) s.done[2] = true; draw(true); };
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b) return;
     const d = b.dataset.do;
     if (d === 'upi') s.pay = 'upi';
     else if (d === 'bill') s.pay = 'bill';
-    else if (d === 'approve') { s.pay = 'paid'; s.done[0] = true; }
+    else if (d === 'approve') return run();
     else if (d === 'allow') { s.ok = true; s.done[1] = true; }
     else if (d === 'tell') return $('#tell').scrollIntoView();
     else return go(+d.slice(2));

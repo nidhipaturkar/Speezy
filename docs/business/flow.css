@@ -74,3 +74,5 @@
 html{scroll-behavior:smooth}
 .box .btn{text-align:center}
 @media (max-width:860px) and (min-aspect-ratio:9/10){.plane{top:calc(48px + 32vh)}}
+.box .wait{opacity:.35}
+.box .list small+span,.box .big+.k{line-height:1.45}
