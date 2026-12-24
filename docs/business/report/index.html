@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Report a failed payment | Speezy for business</title>
+  <meta name="description" content="Speezy is running a free January pilot for Indian startups whose cards were declined by foreign AI and SaaS tools." />
+  <link rel="canonical" href="https://speezyglobal.in/business/report/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Speezy" />
+  <meta property="og:title" content="Did your card fail on an AI or SaaS bill?" />
+  <meta property="og:description" content="Speezy is running a free January pilot for Indian startups whose cards were declined by foreign AI and SaaS tools." />
+  <meta property="og:url" content="https://speezyglobal.in/business/report/" />
+  <meta property="og:image" content="https://speezyglobal.in/business/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../business.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../"><img src="../../brand/speezy-mark-cream.svg" alt="" /><b>Speezy</b><small>Business</small></a>
+    <span class="note">January pilot</span>
+  </header>
+  <main class="report">
+    <div class="intro">
+      <h1>Which payment failed?</h1>
+      <p style="font-size:15px;color:var(--ink-2)">Nine quick questions, mostly taps.</p>
+      <p class="note">Never send us a card number, OTP or password.</p>
+    </div>
+    <div class="panel">
+      <noscript><p>This form needs JavaScript. You can email <a href="mailto:nidhi.speezyglobal@gmail.com">nidhi.speezyglobal@gmail.com</a> instead.</p></noscript>
+      <form id="form" novalidate>
+          <fieldset>
+            <legend>Which tool?</legend>
+            <div class="opts">
+              <label><input type="radio" name="tool" value="ChatGPT" /><span>ChatGPT</span></label>
+              <label><input type="radio" name="tool" value="Claude" /><span>Claude</span></label>
+              <label><input type="radio" name="tool" value="Cursor" /><span>Cursor</span></label>
+              <label><input type="radio" name="tool" value="Vercel" /><span>Vercel</span></label>
+              <label><input type="radio" name="tool" value="AWS" /><span>AWS</span></label>
+              <label><input type="radio" name="tool" value="Google Ads" /><span>Google Ads</span></label>
+              <label><input type="radio" name="tool" value="Another tool" /><span>Another tool</span></label>
+            </div>
+            <label class="field" id="otherField" hidden>Which one?<input type="text" name="otherTool" maxlength="80" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>When did it fail?</legend>
+            <div class="opts">
+              <label><input type="radio" name="when" value="This week" /><span>This week</span></label>
+              <label><input type="radio" name="when" value="This month" /><span>This month</span></label>
+              <label><input type="radio" name="when" value="Since October" /><span>Since October</span></label>
+              <label><input type="radio" name="when" value="Earlier" /><span>Earlier</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What did it say?</legend>
+            <div class="opts">
+              <label><input type="radio" name="why" value="Card declined" /><span>Card declined</span></label>
+              <label><input type="radio" name="why" value="OTP or bank check failed" /><span>OTP or bank check failed</span></label>
+              <label><input type="radio" name="why" value="Renewal failed" /><span>Renewal failed</span></label>
+              <label><input type="radio" name="why" value="Prepaid card refused" /><span>Prepaid card refused</span></label>
+              <label><input type="radio" name="why" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What did you do instead?</legend>
+            <div class="opts">
+              <label><input type="radio" name="did" value="Used a personal card" /><span>Used a personal card</span></label>
+              <label><input type="radio" name="did" value="Tried another card" /><span>Tried another card</span></label>
+              <label><input type="radio" name="did" value="Asked someone abroad" /><span>Asked someone abroad</span></label>
+              <label><input type="radio" name="did" value="Lost access" /><span>Lost access</span></label>
+              <label><input type="radio" name="did" value="Still stuck" /><span>Still stuck</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What fee would you pay to get it through?</legend>
+            <div class="opts">
+              <label><input type="radio" name="fee" value="Nothing" /><span>Nothing</span></label>
+              <label><input type="radio" name="fee" value="Up to 1%" /><span>Up to 1%</span></label>
+              <label><input type="radio" name="fee" value="1 to 2%" /><span>1 to 2%</span></label>
+              <label><input type="radio" name="fee" value="More than 2%" /><span>More than 2%</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Join the free January pilot?</legend>
+            <div class="opts">
+              <label><input type="radio" name="pilot" value="Yes, and request a call" /><span>Yes, and request a call</span></label>
+              <label><input type="radio" name="pilot" value="Yes, email me first" /><span>Yes, email me first</span></label>
+              <label><input type="radio" name="pilot" value="No, just sharing" /><span>No, just sharing</span></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <label class="field">Amount in US dollars<input type="text" name="amount" inputmode="decimal" placeholder="240" maxlength="20" /></label>
+            <label class="field">Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>
+            <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="you@company.in" maxlength="160" /></label>
+          </div>
+          <label class="trap" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          <div class="send">
+            <p class="note">We use your answers to contact you and plan this pilot. To have them deleted, email <a href="mailto:nidhi.speezyglobal@gmail.com">nidhi.speezyglobal@gmail.com</a>.</p>
+            <button class="btn" type="submit" id="submit">Send report</button>
+            <p class="err" id="err" role="alert"></p>
+          </div>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden>
+        <h2 id="doneTitle"></h2>
+        <p id="doneText"></p>
+        <p><a href="../">Back to Speezy for business</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="report.js"></script>
+</body>
+</html>
