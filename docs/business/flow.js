@@ -108,9 +108,8 @@
 
   // Money moving along the finished route.
   const route = $('.arc.ok'), dots = [...document.querySelectorAll('.pulse')], len = route.getTotalLength();
-  const lift = matchMedia('(max-width: 860px)').matches ? 32 : 18;
-  const at = route.getPointAtLength(len * 0.46);
-  $('.stop').setAttribute('cx', at.x); $('.stop').setAttribute('cy', at.y);
+  const lift = matchMedia('(max-width: 860px)').matches ? 22 : 14;
+  const at = route.getPointAtLength(len * 0.5);
   $('.no').setAttribute('x', at.x); $('.no').setAttribute('y', at.y - lift);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     (function tick(t) {
