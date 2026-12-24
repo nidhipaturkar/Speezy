@@ -1,7 +1,7 @@
 /* One scroll over one live map: the problem, a guided try, then your story. */
 .flow{display:block;overflow-x:hidden}
 .world{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0f1317 0%,var(--bg) 70%)}
-.plane{position:absolute;left:50%;top:50%;width:max(100vw,150vh);aspect-ratio:1440/900;transform:translate(-50%,-50%) translate(var(--x,0%),var(--y,0%)) scale(var(--z,1));transition:transform 1.4s cubic-bezier(.5,0,.15,1),opacity .8s;opacity:var(--o,1)}
+.plane{position:absolute;left:50%;top:50%;width:min(100vw,165vh);aspect-ratio:1440/900;transform:translate(-50%,-50%) translate(var(--x,0%),var(--y,0%)) scale(var(--z,1));transition:transform 1.4s cubic-bezier(.5,0,.15,1),opacity .8s;opacity:var(--o,1)}
 .plane img,.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .world .shade{position:absolute;inset:0;background:linear-gradient(rgba(10,12,15,0) 26%,rgba(10,12,15,.86) 72%,var(--bg))}
 .arc{fill:none;stroke-width:2;stroke-linecap:round}
@@ -63,16 +63,20 @@
   .steps{flex-direction:row;gap:14px;margin:18px 0 14px}
   .steps button{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px}
   .steps li{flex:1}
-  .plane{top:calc(48px + 22vh);width:min(150vw,max(100vw,90vh))}
-  .trying .plane{opacity:.22}
+  .plane{top:calc(48px + 22vh);width:min(130vw,max(100vw,90vh));--x:6.6%!important}
+  .trying .plane{top:176px;width:min(130vw,620px);--y:0%!important}
+  .trying .shade{background:linear-gradient(rgba(10,12,15,0) 150px,var(--bg) 250px)}
+  .try .lead{font-size:13px}
+  #try{padding-top:140px}
   .arc{stroke-width:4}.world text{font-size:28px;stroke-width:9px}.stop{r:11px;stroke-width:3}.pulse{r:7px}
   .turn{font-size:22px}
-  .box{min-height:420px;padding:18px}
+  .box{min-height:352px;padding:18px}
   .flow .bar{flex-wrap:nowrap}.flow .bar .top{display:none}
 }
 @media (prefers-reduced-motion:reduce){.plane,.arc.ok{transition:none}.arc.try{animation:none}.pulse{display:none}html{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 .box .btn{text-align:center}
-@media (max-width:860px) and (min-aspect-ratio:9/10){.plane{top:calc(48px + 32vh)}}
+@media (max-width:860px) and (min-aspect-ratio:9/10){body:not(.trying) .plane{top:calc(48px + 32vh)}}
 .box .wait{opacity:.35}
 .box .list small+span,.box .big+.k{line-height:1.45}
+.world .us{fill:#e3b26b}.world .in{fill:#8fb8de}
