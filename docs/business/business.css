@@ -58,7 +58,8 @@ legend{padding:0 0 10px}
 .opts input:focus-visible+span{outline:2px solid var(--src);outline-offset:3px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px}
 .field{display:flex;flex-direction:column;gap:8px}
-.field input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:0;background:var(--bg-2);color:var(--ink);font:16px var(--mono)}
+.field input,.field textarea{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:0;background:var(--bg-2);color:var(--ink);font:16px var(--mono)}
+.field textarea{padding:12px 14px;resize:vertical}
 .field input::placeholder{color:#8a9099}
 #otherField{margin-top:12px;max-width:340px}
 .trap{position:absolute;left:-9999px}

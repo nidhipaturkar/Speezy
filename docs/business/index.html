@@ -19,33 +19,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
   <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="business.css?v=2" />
+  <link rel="stylesheet" href="business.css?v=3" />
+  <link rel="stylesheet" href="flow.css" />
 </head>
-<body>
-  <div class="home">
-    <img class="map" src="map.svg" alt="World map with a payment route from India to the United States" />
-    <div class="fade" aria-hidden="true"></div>
-    <header class="bar">
-      <a class="brand" href="../"><img src="../brand/speezy-mark-cream.svg" alt="" /><b>Speezy</b></a>
-      <nav class="switch" aria-label="Account type"><a href="../">Personal</a><a href="./" aria-current="page">Business</a></nav>
-      <span class="note">January pilot</span>
-    </header>
-    <main class="hero">
-      <div class="pitch">
-        <h1>Did your card fail on an AI or SaaS bill?</h1>
-        <p>We're speaking to Indian startups whose cards were declined by foreign tools. Tell us what happened.</p>
-        <p>We plan to work on three things: paying bills, renewals and GST paperwork. Help us learn what goes wrong with them today.</p>
-        <div class="acts"><a class="btn" href="report/">Report a failed payment</a><a class="text" href="account/">Preview the business account</a></div>
-        <p class="note">The pilot is free. No real money moves until we sign a licensed payment partner.</p>
-      </div>
-      <section class="bill" aria-label="Example of a failed payment">
-        <div class="top"><span>Example bill</span><span>Sample data</span></div>
-        <div class="who">Northbeam AI, United States</div>
-        <div class="amt">$240.00</div>
-        <div class="r"><span>Company card</span><span style="color:var(--warn)">Declined</span></div>
-        <div class="r"><span>Speezy, by UPI</span><span style="color:var(--src)">Sandbox</span></div>
-      </section>
-    </main>
+<body class="flow">
+  <div class="world" aria-hidden="true">
+    <div class="plane">
+      <img src="world.svg" alt="" />
+      <svg viewBox="0 0 1440 900">
+        <path class="arc try" pathLength="100" d="M996.9 413.8Q658.6 125.6 320.2 335.6" />
+        <path class="arc ok" pathLength="100" d="M996.9 413.8Q658.6 125.6 320.2 335.6" />
+        <circle class="stop" r="6" /><text class="no" text-anchor="middle">Declined</text>
+        <circle class="pulse" r="3.2" /><circle class="pulse" r="3.2" /><circle class="pulse" r="3.2" />
+        <circle cx="996.9" cy="413.8" r="8" fill="none" stroke="#8fb8de" /><circle cx="996.9" cy="413.8" r="3.5" fill="#8fb8de" />
+        <circle cx="320.2" cy="335.6" r="8" fill="none" stroke="#e3b26b" /><circle cx="320.2" cy="335.6" r="3.5" fill="#e3b26b" />
+      </svg>
+    </div>
+    <div class="shade"></div>
   </div>
+  <header class="bar">
+    <a class="brand" href="../"><img src="../brand/speezy-mark-cream.svg" alt="" /><b>Speezy</b></a>
+    <nav class="switch" aria-label="Account type"><a href="../">Personal</a><a href="./" aria-current="page">Business</a></nav>
+    <a class="btn mini top" href="report/">Report a failed payment</a>
+  </header>
+  <main>
+    <section class="scene" data-scene="problem">
+      <h1>Did your card fail on an AI or SaaS bill?</h1>
+      <p class="lead">We're speaking to Indian startups whose cards were declined by foreign tools, and working on a way to pay those bills in rupees, the way you pay at home.</p>
+      <ul class="ways">
+        <li><a href="report/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H10l-5 4z" /><path d="M9 8.5h6M9 11.5h4" /></svg></span><span><b>Report a failed payment</b><small>Nine quick questions, mostly taps</small></span></a></li>
+        <li><a href="#try"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" /></svg></span><span><b>Or try Speezy first</b><small>Pay a declined bill yourself, in about 30 seconds</small></span></a></li>
+      </ul>
+    </section>
+
+    <section class="scene" id="try" data-scene="try">
+      <div class="try">
+        <div>
+          <h2>Try Speezy</h2>
+          <p class="lead" style="margin-top:14px">The three things we plan to work on, with sample data.</p>
+          <ol class="steps">
+            <li><button type="button"><i>1</i>Pay a bill</button></li>
+            <li><button type="button"><i>2</i>Renewals</button></li>
+            <li><button type="button"><i>3</i>Paperwork</button></li>
+          </ol>
+          <p class="turn" id="turn" aria-live="polite"></p>
+        </div>
+        <div class="box" id="box"></div>
+      </div>
+    </section>
+
+    <section class="scene end" id="tell" data-scene="tell">
+      <h2>Has this happened to you?</h2>
+      <p class="lead">Fill in the short form so we can talk with you about it. If you'd like to join the free pilot, we'll set up a 20-minute call.</p>
+      <a class="btn" href="report/">Fill in the form</a>
+      <p class="note">No real money moves until we sign a licensed payment partner.</p>
+    </section>
+  </main>
+  <script src="flow.js"></script>
 </body>
 </html>
