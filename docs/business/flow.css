@@ -68,7 +68,8 @@
   .arc{stroke-width:4}.world text{font-size:28px;stroke-width:9px}.stop{r:11px;stroke-width:3}.pulse{r:7px}
   .turn{font-size:22px}
   .box{min-height:420px;padding:18px}
-  .flow .bar{flex-wrap:nowrap}.flow .bar .note{display:none}
+  .flow .bar{flex-wrap:nowrap}.flow .bar .top{display:none}
 }
 @media (prefers-reduced-motion:reduce){.plane,.arc.ok{transition:none}.arc.try{animation:none}.pulse{display:none}html{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
+.box .btn{text-align:center}

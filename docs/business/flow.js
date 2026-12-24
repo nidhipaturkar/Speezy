@@ -13,15 +13,15 @@
   const VIEWS = {
     bill: () => ['Your turn: pay the bill the card couldn’t.', `${head('Sandbox')}
       <div><div class="big">$240.00</div><div class="warn">Company card declined</div></div>
-      <ul class="list"><li><span>You pay, by UPI</span><span>₹22,645.90</span></li><li><span class="k">Bill at ₹92.40</span><span class="k">₹22,176.00</span></li><li><span class="k">Margin, route fee and GST</span><span class="k">₹469.90</span></li></ul>
-      <button class="btn" data-do="upi">Pay with UPI</button>`],
-    upi: () => ['Approve it, as you would in your UPI app.', `${head('Sandbox')}
-      <div><div class="k">Approve in your UPI app</div><div class="big">₹22,645.90</div></div>
-      <p class="lead" style="font-size:14px">Your money is held first. It’s taken only when Northbeam AI’s charge goes through.</p>
+      <ul class="list"><li><span>You pay, in rupees</span><span>₹22,645.90</span></li><li><span class="k">Includes all charges and GST</span><span class="k">₹469.90</span></li></ul>
+      <button class="btn" data-do="upi">Pay in rupees</button>`],
+    upi: () => ['Approve it, as you would at home.', `${head('Sandbox')}
+      <div><div class="k">Approve in your bank app</div><div class="big">₹22,645.90</div></div>
+      <p class="lead" style="font-size:14px">If the payment doesn’t go through, you aren’t charged.</p>
       <div class="two"><button class="btn" data-do="approve">Approve</button><button class="btn ghost" data-do="bill">Decline</button></div>`],
     paid: () => ['It went through. Now look at what renews next.', `${head('Sandbox')}
       <div><div class="good">Sandbox payment complete</div><div class="big">$240.00</div><div class="k">No real money moved</div></div>
-      <ul class="list"><li><span>Money held from your UPI</span><span class="good">✓</span></li><li><span>Card made for Northbeam AI only</span><span class="good">✓</span></li><li><span>Charge matched, held money taken</span><span class="good">✓</span></li></ul>
+      <ul class="list"><li><span>You paid</span><span>₹22,645.90</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
       <button class="btn" data-do="go1">Next: renewals</button>`],
     renew: () => [s.ok ? 'Nothing is waiting on you. One thing left.' : 'Your turn: one renewal needs you.', `<div class="line"><span>Renewing in January</span><span class="k">Sample data</span></div>
       <ul class="list">${ROWS.map(([v, d, a]) => {
@@ -33,7 +33,7 @@
       <div><div class="big">₹6,669.43</div><div class="k">GST to claim, if you’re eligible</div></div>
       <ul class="list">${GST.map(([v, b, g]) => `<li><span>${v}<small>${b}</small></span><span>${g}</span></li>`).join('')}</ul>
       <p class="plain">Drafts for your CA to check. Not tax advice.</p>
-      <button class="btn" data-do="tell">Next: tell us what goes wrong</button>`],
+      <button class="btn" data-do="tell">Has this happened to you?</button>`],
   };
 
   function draw(focus) {
