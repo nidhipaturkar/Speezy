@@ -29,7 +29,7 @@
   <main class="report">
     <div class="intro">
       <h1>Which payment failed?</h1>
-      <p style="font-size:15px;color:var(--ink-2)">Nine quick questions, mostly taps.</p>
+      <p style="font-size:15px;color:var(--ink-2)">Nine quick questions, plus one optional.</p>
       <p class="note">Never send us a card number, OTP or password.</p>
     </div>
     <div class="panel">
@@ -99,6 +99,7 @@
             <label class="field">Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>
             <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="you@company.in" maxlength="160" /></label>
           </div>
+          <label class="field">Anything else that goes wrong, like renewals or GST? (optional)<textarea name="more" rows="3" maxlength="600"></textarea></label>
           <label class="trap" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
           <div class="send">
             <p class="note">We use your answers to contact you and plan this pilot. To have them deleted, email <a href="mailto:nidhi.speezyglobal@gmail.com">nidhi.speezyglobal@gmail.com</a>.</p>
@@ -113,6 +114,6 @@
       </div>
     </div>
   </main>
-  <script src="report.js?v=3"></script>
+  <script src="report.js?v=4"></script>
 </body>
 </html>
