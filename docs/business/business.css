@@ -80,3 +80,6 @@ legend{padding:0 0 10px}
 .end{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
 table{border-collapse:separate;border-spacing:0}
 @media (max-width:640px){.acct main{padding-left:20px!important;padding-right:20px!important}.acct .tabs a{padding:0 10px!important}.acct section{flex-basis:100%!important}}
+.plan{position:relative;z-index:1;padding:12px 24px;border-bottom:1px solid var(--rule);background:var(--bg-2);font-size:14px;color:var(--ink-2)}
+.plan a{white-space:nowrap;text-underline-offset:4px}
+@media (max-width:640px){.plan{padding:12px 20px}}
