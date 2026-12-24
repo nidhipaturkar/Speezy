@@ -12,21 +12,21 @@
   const head = (r) => `<div class="line"><span class="us">Northbeam AI, United States</span><span class="k">${r}</span></div>`;
 
   const VIEWS = {
-    bill: () => ['Your turn: pay the bill the card couldn’t.', `${head('Sandbox')}
+    bill: () => ['Your turn: pay the bill the card couldn’t.', `${head('Demo')}
       <div><div class="big">$240.00</div><div class="warn">Company card declined</div></div>
       <ul class="list"><li><span>You pay, by UPI</span><span>₹22,768.20</span></li><li><span class="k">$240.00 at ₹92.90</span><span class="k">₹22,296.00</span></li><li><span class="k">Our charges, with GST on them</span><span class="k">₹472.20</span></li></ul>
       <button class="btn" data-do="upi">Pay with UPI</button>`],
-    upi: () => ['Approve it, as you would in your UPI app.', `${head('Sandbox')}
+    upi: () => ['Approve it, as you would in your UPI app.', `${head('Demo')}
       <div><div class="k">Approve in your UPI app</div><div class="big">₹22,768.20</div></div>
       <p class="lead" style="font-size:14px">If the payment doesn’t go through, you aren’t charged.</p>
       <div class="two"><button class="btn" data-do="approve">Approve</button><button class="btn ghost" data-do="bill">Decline</button></div>`],
-    run: () => ['Watch it go through.', `${head('Sandbox')}
+    run: () => ['Watch it go through.', `${head('Demo')}
       <div><div class="k">Paying</div><div class="big">$240.00</div></div>
       <ul class="list">${['UPI payment approved', 'Paying Northbeam AI', '$240.00 received'].map((t, i) => `<li class="${i > s.at ? 'wait' : ''}"><span>${t}</span><span class="good">${i < s.at || s.at === 2 ? '✓' : i === s.at ? '…' : ''}</span></li>`).join('')}</ul>`],
-    paid: () => ['It went through. Now look at what renews next.', `${head('Sandbox')}
-      <div><div class="good">Sandbox payment complete</div><div class="big">$240.00</div><div class="k">No real money moved</div></div>
+    paid: () => ['It went through. Now look at what renews next.', `${head('Demo')}
+      <div><div class="good">Demo payment complete</div><div class="big">$240.00</div><div class="k">No real money moved</div></div>
       <ul class="list"><li><span>You paid, by UPI</span><span>₹22,768.20</span></li><li><span>Northbeam AI received</span><span>$240.00</span></li><li><span>Subscription</span><span class="good">Active</span></li></ul>
-      <button class="btn" data-do="go1">Next: renewals</button>`],
+      <div class="two"><button class="btn" data-do="go1">Next: renewals</button><button class="btn ghost" data-do="again">Try it again</button></div>`],
     renew: () => [s.ok ? 'Nothing is waiting on you. One thing left.' : 'Your turn: one renewal needs you.', `<div class="line"><span>Renewing in January</span><span class="k">Sample data</span></div>
       <ul class="list">${ROWS.map(([v, d, a]) => {
         const ask = v === 'Northbeam AI' && !s.ok;
@@ -67,23 +67,36 @@
     draw(false);
     timer = setTimeout(next, 900);
   }
-  const go = (i) => { s.step = i; if (i === 2) s.done[2] = true; draw(true); };
+  const go = (i) => {
+    s.step = i; if (i === 2) s.done[2] = true; draw(true);
+    if (box.getBoundingClientRect().top < 61) $('#try').scrollIntoView();
+  };
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b) return;
     const d = b.dataset.do;
     if (d === 'upi') s.pay = 'upi';
     else if (d === 'bill') s.pay = 'bill';
     else if (d === 'approve') return run();
+    else if (d === 'again') return restart(0);
     else if (d === 'allow') { s.ok = true; s.done[1] = true; }
     else if (d === 'tell') return $('#tell').scrollIntoView();
     else return go(+d.slice(2));
     draw(true);
   });
-  steps.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // Clicking a step starts it again from the beginning.
+  function restart(i) {
+    clearTimeout(timer);
+    s.done[i] = false;
+    if (i === 0) s.pay = 'bill';
+    if (i === 1) s.ok = false;
+    go(i);
+  }
+  steps.forEach((b, i) => b.addEventListener('click', () => restart(i)));
 
   // The map answers to where you are on the page and what you have done.
   let scene = 'problem';
-  const CAM = { problem: [0, -5, 1, 1], pay: [-3, -15, 1, 1], renew: [-20, -13, 1.9, 0.9], gst: [-3, -15, 1, 0.5], tell: [0, -5, 1, 1] };
+  // Both countries stay in view at every step.
+  const CAM = { problem: [0, -5, 1, 1], pay: [0, -11, 1, 1], renew: [0, -11, 1, 0.9], gst: [0, -11, 1, 0.7], tell: [0, -5, 1, 1] };
   function camera() {
     const key = scene === 'try' ? ['pay', 'renew', 'gst'][s.step] : scene;
     const [x, y, z, o] = CAM[key];
