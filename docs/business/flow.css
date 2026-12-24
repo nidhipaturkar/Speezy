@@ -73,3 +73,4 @@
 @media (prefers-reduced-motion:reduce){.plane,.arc.ok{transition:none}.arc.try{animation:none}.pulse{display:none}html{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 .box .btn{text-align:center}
+@media (max-width:860px) and (min-aspect-ratio:9/10){.plane{top:calc(48px + 32vh)}}
