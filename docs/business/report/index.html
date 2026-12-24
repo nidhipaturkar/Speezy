@@ -29,7 +29,7 @@
   <main class="report">
     <div class="intro">
       <h1>Which payment failed?</h1>
-      <p style="font-size:15px;color:var(--ink-2)">Nine quick questions, plus one optional.</p>
+      <p style="font-size:15px;color:var(--ink-2)">Ten quick questions, plus one optional.</p>
       <p class="note">Never send us a card number, OTP or password.</p>
     </div>
     <div class="panel">
@@ -58,6 +58,14 @@
             </div>
           </fieldset>
           <fieldset>
+            <legend>How often does this happen?</legend>
+            <div class="opts">
+              <label><input type="radio" name="often" value="Just once" /><span>Just once</span></label>
+              <label><input type="radio" name="often" value="A few times" /><span>A few times</span></label>
+              <label><input type="radio" name="often" value="Almost every month" /><span>Almost every month</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
             <legend>What did it say?</legend>
             <div class="opts">
               <label><input type="radio" name="why" value="Card declined" /><span>Card declined</span></label>
@@ -83,7 +91,8 @@
               <label><input type="radio" name="fee" value="Nothing" /><span>Nothing</span></label>
               <label><input type="radio" name="fee" value="Up to 1%" /><span>Up to 1%</span></label>
               <label><input type="radio" name="fee" value="1 to 2%" /><span>1 to 2%</span></label>
-              <label><input type="radio" name="fee" value="More than 2%" /><span>More than 2%</span></label>
+              <label><input type="radio" name="fee" value="2 to 3%" /><span>2 to 3%</span></label>
+              <label><input type="radio" name="fee" value="More than 3%" /><span>More than 3%</span></label>
             </div>
           </fieldset>
           <fieldset>
@@ -114,6 +123,6 @@
       </div>
     </div>
   </main>
-  <script src="report.js?v=4"></script>
+  <script src="report.js?v=5"></script>
 </body>
 </html>

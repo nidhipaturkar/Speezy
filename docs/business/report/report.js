@@ -9,7 +9,7 @@
   const err = document.getElementById('err');
   const button = document.getElementById('submit');
   const otherField = document.getElementById('otherField');
-  const LABELS = { tool: 'Tool', when: 'When it failed', why: 'What it said', did: 'What we did instead', fee: 'Fee we would pay', pilot: 'Pilot', amount: 'Amount (USD)', company: 'Company', email: 'Email', more: 'Anything else' };
+  const LABELS = { tool: 'Tool', when: 'When it failed', often: 'How often', why: 'What it said', did: 'What we did instead', fee: 'Fee we would pay', pilot: 'Pilot', amount: 'Amount (USD)', company: 'Company', email: 'Email', more: 'Anything else' };
 
   form.addEventListener('change', (e) => {
     if (e.target.name === 'tool') otherField.hidden = e.target.value !== 'Another tool';
