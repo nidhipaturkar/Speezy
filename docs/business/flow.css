@@ -80,3 +80,15 @@ html{scroll-behavior:smooth}
 .box .wait{opacity:.35}
 .box .list small+span,.box .big+.k{line-height:1.45}
 .world .us{fill:#e3b26b}.world .in{fill:#8fb8de}
+/* Laptop windows and short phones: keep the heading below the United States. */
+@media (min-width:861px) and (max-height:880px){
+  [data-scene=problem]{gap:20px;padding-bottom:44px}
+  [data-scene=problem] h1{font-size:clamp(38px,min(5.6vw,8.6vh),80px)}
+  [data-scene=problem] .lead{max-width:640px}
+  [data-scene=problem] .ways{flex-direction:row;gap:48px;max-width:none}
+}
+@media (max-width:860px) and (max-height:780px){
+  [data-scene=problem]{gap:16px;padding-bottom:24px}
+  [data-scene=problem] h1{font-size:38px}
+  [data-scene=problem] .lead{font-size:15px}
+}
