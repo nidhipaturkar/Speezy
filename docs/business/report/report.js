@@ -9,7 +9,7 @@
   const err = document.getElementById('err');
   const button = document.getElementById('submit');
   const otherField = document.getElementById('otherField');
-  const LABELS = { tool: 'Tool', when: 'When it failed', often: 'How often', why: 'What it said', did: 'What we did instead', fee: 'Fee we would pay', pilot: 'Pilot', amount: 'Amount (USD)', company: 'Company', email: 'Email', more: 'Anything else' };
+  const LABELS = { tool: 'Tool', when: 'When it failed', often: 'How often', why: 'What it said', did: 'What we did instead', fee: 'Fee we would pay', pilot: 'Pilot', amount: 'Amount (USD)', company: 'Company', early: 'Not registered yet', email: 'Email', more: 'Anything else' };
 
   form.addEventListener('change', (e) => {
     if (e.target.name === 'tool') otherField.hidden = e.target.value !== 'Another tool';
@@ -58,7 +58,7 @@
     err.textContent = '';
     const a = answers();
     if (!a.tool) return problem('Choose the tool that failed.', 'tool');
-    if (!/^\S+@\S+\.\S+$/.test(a.email)) return problem('Add a work email so we can reply.', 'email');
+    if (!/^\S+@\S+\.\S+$/.test(a.email)) return problem('Add an email so we can reply.', 'email');
     if (!ENDPOINT) return offerEmail(a, "This form can't save answers yet.");
     button.disabled = true;
     button.textContent = 'Sending…';

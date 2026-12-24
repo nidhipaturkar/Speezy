@@ -106,8 +106,14 @@
           <div class="fields">
             <label class="field">Amount in US dollars<input type="text" name="amount" inputmode="decimal" placeholder="240" maxlength="20" /></label>
             <label class="field">Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>
-            <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="you@company.in" maxlength="160" /></label>
+            <label class="field">Email<input type="email" name="email" autocomplete="email" placeholder="you@company.in" maxlength="160" /></label>
           </div>
+          <fieldset>
+            <legend>Not registered yet? Tell us anyway.</legend>
+            <div class="opts">
+              <label><input type="checkbox" name="early" value="Yes" /><span>We're not registered yet</span></label>
+            </div>
+          </fieldset>
           <label class="field">Anything else that goes wrong, like renewals or GST? (optional)<textarea name="more" rows="3" maxlength="600"></textarea></label>
           <label class="trap" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
           <div class="send">
@@ -123,6 +129,6 @@
       </div>
     </div>
   </main>
-  <script src="report.js?v=5"></script>
+  <script src="report.js?v=6"></script>
 </body>
 </html>
