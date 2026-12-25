@@ -92,3 +92,13 @@ html{scroll-behavior:smooth}
   [data-scene=problem] h1{font-size:38px}
   [data-scene=problem] .lead{font-size:15px}
 }
+/* The same for the last section, now that it opens with a line above its heading. */
+@media (min-width:861px) and (max-height:880px){
+  .end{gap:18px;padding-bottom:44px}
+  .end .lead{max-width:800px}
+}
+@media (max-width:860px) and (max-height:780px){
+  .end{gap:14px;padding-bottom:24px}
+  .end h2{font-size:34px}
+  .end .lead{font-size:14px}
+}

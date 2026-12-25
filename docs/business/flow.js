@@ -18,7 +18,7 @@
       <button class="btn" data-do="upi">Pay with UPI</button>`],
     upi: () => ['Approve it, as you would in your UPI app.', `${head('Demo')}
       <div><div class="k">Approve in your UPI app</div><div class="big">₹22,768.20</div></div>
-      <p class="lead" style="font-size:14px">If the payment doesn’t go through, you aren’t charged.</p>
+      <p class="lead" style="font-size:14px">This is a demo. No money moves.</p>
       <div class="two"><button class="btn" data-do="approve">Approve</button><button class="btn ghost" data-do="bill">Decline</button></div>`],
     run: () => ['Watch it go through.', `${head('Demo')}
       <div><div class="k">Paying</div><div class="big">$240.00</div></div>
